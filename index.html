@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge — Peer-to-Peer Skill Exchange Platform</title>
+  <meta name="description" content="SkillBridge: Your Skills. Your Community. Your Growth. A peer-to-peer reciprocal skill exchange platform." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER
+       ========================================================= -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       MODAL OVERLAY (REUSABLE FOR PROFILE, REQUEST, REVIEW, ETC.)
+       ========================================================= -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button id="modal-close-btn" class="icon-btn" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTH / LANDING VIEW (SHOWN WHEN LOGGED OUT)
+       ========================================================= -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-wrapper">
+      <!-- Left Branding & Value Proposition Panel -->
+      <div class="auth-hero">
+        <div class="brand-badge">
+          <span class="brand-logo"><i class="fa-solid fa-bridge"></i></span>
+          <div>
+            <span class="brand-name">SkillBridge</span>
+            <span class="brand-tag">Peer-to-Peer Learning</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          You teach what you know.<br />
+          <span>Someone teaches what you want to learn.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Skip expensive courses and connect directly with peers through smart reciprocal skill matching.
+          <strong>Your Skills. Your Community. Your Growth.</strong>
+        </p>
+
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <div>
+              <h4>Reciprocal & Circular Matching</h4>
+              <p>Rule-based compatibility engine pairs 1-on-1 and 3-way skill exchanges.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+              <h4>Track Progress & Earn XP</h4>
+              <p>Schedule sessions, log learning hours, earn badges, and collect verified reviews.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h4>Prototype Transparency</h4>
+              <p>Runs locally via browser LocalStorage with preloaded demo profiles & zero paid APIs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Demo Login Cards -->
+        <div class="demo-quick-box">
+          <div class="demo-quick-header">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Instant Demo Access (Click any persona to explore)</span>
+          </div>
+          <div class="demo-account-pills" id="demo-quick-pills">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Card -->
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <div class="prototype-notice">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>
+            <strong>Simulated Demo Auth:</strong> Credentials are stored locally in browser
+            <code>LocalStorage</code> for this prototype and are not secure production authentication.
+          </span>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="rahul@skillbridge.demo" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter demo password (demo123)" required />
+          </div>
+          <div class="demo-credentials-hint">
+            <span>Demo Account: <code>rahul@skillbridge.demo</code> / <code>demo123</code></span>
+            <button type="button" id="fill-demo-btn" class="link-btn">Auto-fill</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to SkillBridge
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name">Full Name *</label>
+              <input type="text" id="reg-name" placeholder="e.g., Ananya Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-location">Location (Optional)</label>
+              <input type="text" id="reg-location" placeholder="e.g., Bengaluru, IN" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-email">Email Address *</label>
+              <input type="email" id="reg-email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Demo Password *</label>
+              <input type="password" id="reg-password" placeholder="Min 4 characters" minlength="4" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Choose Avatar</label>
+            <div id="reg-avatar-picker" class="avatar-picker"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-teach">Skills You Can Teach * <small>(comma-separated)</small></label>
+              <input type="text" id="reg-teach" placeholder="e.g., Python, Public Speaking" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-learn">Skills You Want to Learn * <small>(comma-separated)</small></label>
+              <input type="text" id="reg-learn" placeholder="e.g., Graphic Design, Video Editing" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-level">Experience Level</label>
+              <select id="reg-level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-mode">Preferred Learning Mode</label>
+              <select id="reg-mode">
+                <option value="Online" selected>Online</option>
+                <option value="In-Person">In-Person</option>
+                <option value="Hybrid">Hybrid (Both)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-bio">Short Biography *</label>
+            <textarea id="reg-bio" rows="2" placeholder="Tell peers what you love teaching and what you're excited to learn..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-user-plus"></i> Create Account & Join
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL (SHOWN WHEN LOGGED IN)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge compact">
+          <span class="brand-logo"><i class="fa-solid fa-bridge"></i></span>
+          <div>
+            <span class="brand-name">SkillBridge</span>
+            <span class="brand-tag">Your Growth Hub</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="explore">
+          <i class="fa-solid fa-compass"></i>
+          <span>Explore Skills</span>
+        </button>
+        <button class="nav-item" data-view="matches">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Smart Matches</span>
+          <span class="nav-badge" id="nav-badge-matches">0</span>
+        </button>
+        <button class="nav-item" data-view="requests">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Exchange Requests</span>
+          <span class="nav-badge alert hidden" id="nav-badge-requests">0</span>
+        </button>
+        <button class="nav-item" data-view="messages">
+          <i class="fa-solid fa-comments"></i>
+          <span>Messages</span>
+          <span class="nav-badge alert hidden" id="nav-badge-messages">0</span>
+        </button>
+        <button class="nav-item" data-view="learning">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>My Learning</span>
+        </button>
+        <button class="nav-item" data-view="community">
+          <i class="fa-solid fa-users"></i>
+          <span>Community</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-view="profile">
+          <i class="fa-solid fa-user"></i>
+          <span>My Profile</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item danger" id="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar XP Progress Card -->
+      <div class="sidebar-xp-card" id="sidebar-xp-card">
+        <div class="xp-card-top">
+          <span class="xp-level-pill" id="sidebar-level-pill">Level 1</span>
+          <span class="xp-points-text" id="sidebar-xp-text">0 XP</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-xp-bar" style="width: 20%"></div>
+        </div>
+        <p class="xp-caption" id="sidebar-xp-caption">Complete exchanges to level up!</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h2 id="page-title" class="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="page-subtitle">Your Skills. Your Community. Your Growth.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="global-search-input" placeholder="Quick search skills or peers..." />
+          </div>
+
+          <button id="schedule-quick-btn" class="btn btn-outline btn-sm hide-mobile" title="Schedule a learning session">
+            <i class="fa-solid fa-calendar-plus"></i>
+            <span>Schedule Session</span>
+          </button>
+
+          <div class="notification-wrapper">
+            <button id="notifications-btn" class="icon-btn" aria-label="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span id="notif-dot" class="notif-dot hidden"></span>
+            </button>
+            <div id="notifications-dropdown" class="notifications-dropdown hidden">
+              <div class="notif-header">
+                <strong>Activity & Alerts</strong>
+                <button id="clear-notifs-btn" class="link-btn">Mark read</button>
+              </div>
+              <div id="notifications-list" class="notif-list"></div>
+            </div>
+          </div>
+
+          <button id="topbar-user-btn" class="topbar-user" title="Go to My Profile">
+            <img id="topbar-avatar" src="" alt="User avatar" />
+            <div class="topbar-user-info hide-mobile">
+              <span id="topbar-name">User</span>
+              <small id="topbar-streak"><i class="fa-solid fa-fire"></i> 0d streak</small>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPTS (MODULAR & FIREBASE-READY STRUCTURE)
+       ========================================================= -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
