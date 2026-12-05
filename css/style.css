@@ -1,53 +1,51 @@
-/* ==========================================================================
-   SKILLBRIDGE — DESIGN SYSTEM & STYLESHEET
-   Color Palette: Deep Navy, Indigo, Purple, Crisp White & Subtle Blue Accents
-   ========================================================================== */
+
 
 :root {
-  --navy-950: #0b1120;
-  --navy-900: #0f172a;
-  --navy-800: #1e1b4b;
-  --navy-700: #312e81;
+  --navy-950: #231d19;
+  --navy-900: #2e2621;
+  --navy-800: #3d332c;
+  --navy-700: #4f4239;
 
-  --indigo-600: #4f46e5;
-  --indigo-500: #6366f1;
-  --indigo-100: #e0e7ff;
-  --indigo-50: #eef2ff;
+  --indigo-600: #b56348;
+  --indigo-500: #c8765b;
+  --indigo-100: #f3e2dc;
+  --indigo-50:  #faf3f0;
+   
+  --purple-600: #9e6b43;
+  --purple-500: #b58056;
+  --purple-100: #f2e6db;
 
-  --purple-600: #7c3aed;
-  --purple-500: #8b5cf6;
-  --purple-100: #ede9fe;
 
-  --blue-500: #0ea5e9;
-  --blue-100: #e0f2fe;
+  --blue-500:    #6c8691;
+  --blue-100:    #e7eef1;
+  --emerald-600: #4d7c5d;
+  --emerald-500: #5f9471;
+  --emerald-100: #e3efe7;
+  --amber-500:   #c98a3c;
+  --amber-100:   #f8ecd9;
+  --rose-600:    #b84d4d;
+  --rose-100:    #f7e2e2;
 
-  --emerald-600: #059669;
-  --emerald-500: #10b981;
-  --emerald-100: #d1fae5;
 
-  --amber-500: #f59e0b;
-  --amber-100: #fef3c7;
+  --slate-900: #2b241f;
+  --slate-700: #4d423a;
+  --slate-600: #695c52;
+  --slate-500: #87796e;
+  --slate-400: #ada095;
+  --slate-200: #e6dfd5;
+  --slate-100: #f2ece3;
+  --slate-50:  #f9f6f1;
+  --white:     #fffdfb;
 
-  --rose-600: #e11d48;
-  --rose-100: #ffe4e6;
 
-  --slate-900: #0f172a;
-  --slate-700: #334155;
-  --slate-600: #475569;
-  --slate-500: #64748b;
-  --slate-400: #94a3b8;
-  --slate-200: #e2e8f0;
-  --slate-100: #f1f5f9;
-  --slate-50: #f8fafc;
-  --white: #ffffff;
+  --gradient-primary: linear-gradient(135deg, #b56348 0%, #c98a5b 100%);
+  --gradient-navy:    linear-gradient(160deg, #2e2621 0%, #3d332c 55%, #4f4239 100%);
+  --gradient-soft:    linear-gradient(135deg, #faf3f0 0%, #f5ede4 100%);
 
-  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  --gradient-navy: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
-  --gradient-soft: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
-
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+  
+  --shadow-sm: 0 1px 3px rgba(43, 36, 31, 0.05), 0 1px 2px rgba(43, 36, 31, 0.03);
+  --shadow-md: 0 6px 20px rgba(43, 36, 31, 0.07);
+  --shadow-lg: 0 16px 40px rgba(43, 36, 31, 0.12);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -59,7 +57,6 @@
   --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -100,9 +97,7 @@ img {
   display: none !important;
 }
 
-/* ==========================================================================
-   BUTTONS & INPUTS
-   ========================================================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -130,7 +125,7 @@ img {
 .btn-primary {
   background: var(--gradient-primary);
   color: var(--white);
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 4px 14px rgba(181, 99, 72, 0.26);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -261,10 +256,7 @@ img {
   gap: 12px;
 }
 
-/* ==========================================================================
-   BRAND BADGE & AVATAR PICKER
-   ========================================================================== */
-.brand-badge {
+
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -301,7 +293,7 @@ img {
 .brand-tag {
   display: block;
   font-size: 0.72rem;
-  color: #a5b4fc;
+  color: #e2b6a4;
   font-weight: 500;
 }
 
@@ -333,9 +325,7 @@ img {
   transform: scale(1.06);
 }
 
-/* ==========================================================================
-   AUTH / LANDING VIEW
-   ========================================================================== */
+
 .auth-view {
   min-height: 100vh;
   background: var(--gradient-navy);
@@ -553,9 +543,7 @@ img {
   margin-bottom: 16px;
 }
 
-/* ==========================================================================
-   APP SHELL: SIDEBAR & TOPBAR
-   ========================================================================== */
+
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -710,7 +698,6 @@ img {
   color: #cbd5e1;
 }
 
-/* Main Area */
 .main-area {
   margin-left: var(--sidebar-width);
   flex: 1;
@@ -885,7 +872,6 @@ img {
   font-weight: 600;
 }
 
-/* Main Content Area */
 .main-content {
   padding: 26px 28px 44px;
   max-width: 1400px;
@@ -893,9 +879,8 @@ img {
   margin: 0 auto;
 }
 
-/* ==========================================================================
-   COMMON DASHBOARD COMPONENTS (CARDS, GRIDS, PILLS, BADGES)
-   ========================================================================== */
+
+
 .hero-banner {
   background: var(--gradient-navy);
   color: var(--white);
@@ -1030,7 +1015,7 @@ img {
   color: var(--indigo-600);
 }
 
-/* Skill Tags & Badges */
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -1084,9 +1069,7 @@ img {
 .badge-completed { background: var(--indigo-100); color: var(--indigo-600); }
 .badge-verified { background: var(--emerald-100); color: var(--emerald-600); }
 
-/* ==========================================================================
-   EXPLORE SKILLS & PROFILE CARDS
-   ========================================================================== */
+
 .filter-bar {
   background: var(--white);
   border: 1px solid var(--slate-200);
@@ -1275,9 +1258,7 @@ img {
   gap: 10px;
 }
 
-/* ==========================================================================
-   SMART MATCHING & CIRCULAR EXCHANGE
-   ========================================================================== */
+
 .algorithm-banner {
   background: var(--gradient-soft);
   border: 1px solid var(--indigo-100);
@@ -1402,9 +1383,7 @@ img {
   font-size: 0.95rem;
 }
 
-/* ==========================================================================
-   TABS & EXCHANGE REQUESTS
-   ========================================================================== */
+
 .tabs-bar {
   display: flex;
   gap: 8px;
@@ -1468,9 +1447,7 @@ img {
   align-items: center;
 }
 
-/* ==========================================================================
-   CHAT & MESSAGING
-   ========================================================================== */
+
 .chat-layout {
   display: grid;
   grid-template-columns: 310px 1fr;
@@ -1634,9 +1611,7 @@ img {
   border-color: var(--indigo-500);
 }
 
-/* ==========================================================================
-   CHARTS, GAMIFICATION, SESSIONS & COMMUNITY
-   ========================================================================== */
+
 .charts-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -1747,9 +1722,7 @@ img {
   font-size: 0.83rem;
 }
 
-/* ==========================================================================
-   MODALS, EMPTY STATES & TOASTS
-   ========================================================================== */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1860,9 +1833,7 @@ img {
   color: var(--amber-500);
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================================== */
+
 .mobile-only {
   display: none;
 }
