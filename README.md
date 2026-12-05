@@ -23,14 +23,6 @@ SkillBridge/
         └── logo.svg
 ```
 
-## Running Locally
-
-1. Open `/Users/alishbakhan/.gemini/antigravity/scratch/SkillBridge/index.html` directly in any modern browser, **or** run a lightweight local server:
-   ```bash
-   cd /Users/alishbakhan/.gemini/antigravity/scratch/SkillBridge
-   python3 -m http.server 8080
-   ```
-   Then open `http://localhost:8080`.
 
 ## Demo Account Details
 
